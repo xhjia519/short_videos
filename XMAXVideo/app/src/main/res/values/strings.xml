@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">XMAX 视频下载</string>
+
+    <string name="tab_parse">解析下载</string>
+    <string name="tab_tasks">任务</string>
+    <string name="tab_settings">设置</string>
+
+    <string name="parse_hint">粘贴抖音 / 快手 / 小红书 / B站 / 微博 / 视频号等分享文案或链接</string>
+    <string name="parse_action">解析</string>
+    <string name="paste_action">读取剪贴板</string>
+    <string name="parsing">正在解析…</string>
+    <string name="download_video">下载视频</string>
+    <string name="download_media">下载图集 / 实况</string>
+    <string name="enqueued">已加入下载队列</string>
+    <string name="tasks_empty">暂无下载任务\n解析成功后即可开始下载</string>
+    <string name="settings_api_label">解析接口地址</string>
+    <string name="settings_api_hint">http://192.168.1.10:8080/api/sv.php</string>
+    <string name="settings_save">保存</string>
+    <string name="settings_reset">恢复默认</string>
+    <string name="settings_tip">提示：手机需要能访问该地址。若解析服务运行在电脑上，请把 127.0.0.1 换成电脑的局域网 IP，并确保手机与电脑处于同一网络。</string>
+    <string name="saved">已保存</string>
+    <string name="cancel">取消</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 品牌红 -->
+    <color name="colorPrimary">#E8212B</color>
+    <color name="colorPrimaryDark">#B21219</color>
+    <color name="colorPrimaryLight">#FFECEC</color>
+    <color name="brand_red_soft">#FFF3F3</color>
+    <color name="brand_red_glow">#33FF4D5A</color>
+
+    <!-- 文字 -->
+    <color name="text_primary">#1C1B1F</color>
+    <color name="text_secondary">#5E5A61</color>
+    <color name="text_hint">#9B949B</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- 页面与玻璃层 -->
+    <color name="bg_page">#FBF6F7</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="glass_fill">#E9FFFFFF</color>
+    <color name="glass_fill_strong">#F4FFFFFF</color>
+    <color name="glass_stroke">#1AE8212B</color>
+    <color name="nav_glass">#F2FFFFFF</color>
+    <color name="divider">#1FE8212B</color>
+
+    <!-- 状态 -->
+    <color name="success">#2FA84F</color>
+    <color name="danger">#E5484D</color>
+
+    <color name="ic_launcher_background">#C81016</color>
+
+    <!-- 控件态 -->
+    <color name="ripple_light">#33FFFFFF</color>
+    <color name="ripple_red">#26E8212B</color>
+    <color name="track_red">#1FE8212B</color>
+    <color name="overlay_scrim">#66000000</color>
+    <color name="snackbar_bg">#F2FFFFFF</color>
+</resources>

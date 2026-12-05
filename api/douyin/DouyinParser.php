@@ -2,12 +2,13 @@
 /**
  * @Author: JH-Ahua
  * @CreateTime: 2026/2/12 下午9:47
- * @UpdateTime: 2026/10/19
+ * @UpdateTime: 2026/11/22
  * @email: admin@bugpk.com
  * @blog: www.jiuhunwl.cn
  * @Api: api.bugpk.com
  * @tip: 抖音解析核心：免 Cookie 详情接口（视频/图集/实况通用，可返回图集原图）+ 原画直链解析，
- *       与 api/douyin-cloudflare workers/workers.js 逻辑保持一致
+ *       与 api/douyin-cloudflare workers/workers.js 逻辑保持一致；
+ *       v1.14 起视频额外返回 qualities[]（原画 + 1080p/720p/540p 各档直链与体积估算），客户端可自选档位
  */
 
 class DouyinParser
@@ -247,6 +248,7 @@ class DouyinParser
             'create_time' => $createTime,
             'publish_time' => $this->formatPublishTime($createTime),
             'video_backup' => [],
+            'qualities' => [],
             'images' => [],
             'live_photo' => [],
             'music' => [
@@ -345,6 +347,8 @@ class DouyinParser
             }
             $result['video_backup'] = $backups;
             $result['video_id'] = $playUri ?: $fallbackVideoId;
+            // v1.14：把各档码流一并返回，客户端可选「720P」这类小体积档位，不必被迫下原画
+            $result['qualities'] = $this->collectQualityOptions($detail, $duration, $result['url'], $result['size']);
         }
 
         $cover = $this->pickCover($detail);
@@ -575,6 +579,109 @@ class DouyinParser
         }
 
         return ['url' => $url, 'backup' => $backup, 'gearName' => $gearName];
+    }
+
+    /**
+     * 汇总可选清晰度（v1.14）：详情接口的 bit_rate / bitRateList 本身就是平台给的多档码流
+     * （常见 1080p / 720p / 540p），而「原画」（vid 302）的体积往往是最高档的 2–4 倍——
+     * 3 分钟竖屏视频原画动辄 50 MB 以上。这里把每一档的真实播放地址、码率、体积估算一起返回，
+     * 由客户端自己选档，而不是一律下原画。体积按 bitRate × 时长估算，不额外发 HEAD 探测。
+     */
+    private function collectQualityOptions($detail, $duration, $originalUrl, $originalSize)
+    {
+        $video = is_array($detail['video'] ?? null) ? $detail['video'] : [];
+        if (!empty($video['bitRateList']) && is_array($video['bitRateList'])) {
+            $bitRates = $video['bitRateList'];
+        } elseif (!empty($video['bit_rate']) && is_array($video['bit_rate'])) {
+            $bitRates = $video['bit_rate'];
+        } else {
+            $bitRates = [];
+        }
+
+        $options = [];
+        if (is_string($originalUrl) && $originalUrl !== '') {
+            $options[] = [
+                'key' => 'original',
+                'label' => '原画',
+                'height' => 0,
+                'bitrate' => 0,
+                'size' => (int)$originalSize,
+                'estimated' => false,
+                'url' => $originalUrl,
+            ];
+        }
+
+        if (!$bitRates) {
+            return $options;
+        }
+
+        usort($bitRates, function ($a, $b) {
+            $ba = is_array($a) ? (float)($a['bitRate'] ?? $a['bit_rate'] ?? 0) : 0;
+            $bb = is_array($b) ? (float)($b['bitRate'] ?? $b['bit_rate'] ?? 0) : 0;
+            return $bb <=> $ba;
+        });
+
+        $usedKeys = [];
+        foreach ($bitRates as $rateItem) {
+            if (!is_array($rateItem)) {
+                continue;
+            }
+
+            $candidates = $this->collectPlayUrlCandidates($rateItem);
+            if (!$candidates) {
+                continue;
+            }
+
+            $v3Link = null;
+            $v26Link = null;
+            foreach ($candidates as $candidate) {
+                if ($v3Link === null && strpos($candidate, 'v3-web') !== false) {
+                    $v3Link = $candidate;
+                } elseif ($v26Link === null && strpos($candidate, 'v26-web') !== false) {
+                    $v26Link = $candidate;
+                }
+            }
+            $picked = $v3Link ?: ($v26Link ? $this->replacePlayHost($v26Link) : $candidates[0]);
+            $url = $this->ensureVideoMimeType($this->toHttps(str_replace('playwm', 'play', $picked)));
+            if (!$url) {
+                continue;
+            }
+
+            $gear = $this->strv($rateItem['gearName'] ?? $rateItem['gear_name'] ?? '');
+            $height = (int)($rateItem['height'] ?? $rateItem['play_addr']['height'] ?? 0);
+            if ($height <= 0 && preg_match('/(\d{3,4})\s*p/i', $gear, $match)) {
+                $height = (int)$match[1];
+            }
+
+            // key 用「1080p」这种稳定档位名（竖屏视频 height 是 1920，直接当 key 反而看不懂）
+            $key = '';
+            if ($gear !== '' && preg_match('/^(\d{3,4})\s*p$/i', $gear, $gearMatch)) {
+                $key = strtolower($gearMatch[1]) . 'p';
+            } elseif ($height > 0) {
+                $key = $height . 'p';
+            } elseif ($gear !== '') {
+                $key = trim(strtolower(preg_replace('/[^a-z0-9]+/i', '-', $gear)), '-');
+            }
+            if ($key === '' || isset($usedKeys[$key])) {
+                continue; // 同一档位只保留码率最高的一条
+            }
+            $usedKeys[$key] = true;
+
+            $bitrate = (int)round((float)($rateItem['bitRate'] ?? $rateItem['bit_rate'] ?? 0));
+            $size = ($bitrate > 0 && (float)$duration > 0) ? (int)round($bitrate / 8 * (float)$duration) : 0;
+
+            $options[] = [
+                'key' => $key,
+                'label' => $gear !== '' ? $gear : ($height > 0 ? $height . 'P' : strtoupper($key)),
+                'height' => $height,
+                'bitrate' => $bitrate,
+                'size' => $size,
+                'estimated' => $size > 0,
+                'url' => $url,
+            ];
+        }
+
+        return $options;
     }
 
     /**

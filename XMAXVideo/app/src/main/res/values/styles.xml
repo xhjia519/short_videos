@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ================= 按钮 ================= -->
+    <style name="Widget.XMAX.Button" parent="Widget.MaterialComponents.Button">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">17dp</item>
+        <item name="backgroundTint">@color/btn_red_bg</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="rippleColor">@color/ripple_light</item>
+        <item name="elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="Widget.XMAX.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">17dp</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="strokeColor">@color/btn_outline_stroke</item>
+        <item name="android:textColor">@color/colorPrimary</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="rippleColor">@color/ripple_red</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="Widget.XMAX.Button.Text" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/colorPrimary</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="rippleColor">@color/ripple_red</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- 分段选择（自动 / 单线程 / 4 线程 / 6 线程）：选中态靠 state_selected -->
+    <style name="Widget.XMAX.Segment" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/seg_text</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">2dp</item>
+        <item name="android:paddingEnd">2dp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="backgroundTint">@color/seg_bg</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="rippleColor">@color/ripple_red</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- ================= 卡片 ================= -->
+    <style name="Widget.XMAX.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">26dp</item>
+        <item name="cardElevation">5dp</item>
+        <item name="cardMaxElevation">5dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/glass_stroke</item>
+        <item name="cardBackgroundColor">@color/glass_fill</item>
+        <item name="rippleColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Widget.XMAX.Card.Flat" parent="Widget.XMAX.Card">
+        <item name="cardElevation">0dp</item>
+        <item name="cardMaxElevation">0dp</item>
+    </style>
+
+    <!-- ================= 输入框 ================= -->
+    <style name="Widget.XMAX.Input" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/glass_fill_strong</item>
+        <item name="boxCornerRadiusTopStart">18dp</item>
+        <item name="boxCornerRadiusTopEnd">18dp</item>
+        <item name="boxCornerRadiusBottomStart">18dp</item>
+        <item name="boxCornerRadiusBottomEnd">18dp</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1.5dp</item>
+        <item name="boxStrokeColor">@color/input_stroke</item>
+        <item name="hintTextColor">@color/text_hint</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="hintEnabled">true</item>
+    </style>
+
+    <!-- ================= 文本 ================= -->
+    <style name="Text.XMAX.Title" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">27sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="Text.XMAX.Subtitle" parent="">
+        <item name="android:textColor">@color/text_hint</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="Text.XMAX.SectionTitle" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Text.XMAX.Body" parent="">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">13.5sp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="Text.XMAX.Caption" parent="">
+        <item name="android:textColor">@color/text_hint</item>
+        <item name="android:textSize">11.5sp</item>
+    </style>
+
+    <style name="Text.XMAX.NavActive" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="Text.XMAX.NavInactive" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/text_hint</item>
+    </style>
+
+</resources>
