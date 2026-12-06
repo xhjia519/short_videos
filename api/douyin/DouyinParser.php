@@ -830,6 +830,12 @@ class DouyinParser
 
             $current = $location;
             $redirected = true;
+
+            // 一跳落到点播 CDN 就停：这个地址已经是直链，再跟一次 curl 会把 21MB 视频本体
+            // 整个读进内存，只为拿响应头。实测这一步让解析从 0.5 秒涨到 7~11 秒。
+            if (preg_match('~//[^/]*(douyinvod|douyinpic|douyinstatic|zjcdn)\.~i', $location)) {
+                break;
+            }
         }
 
         return $redirected ? $current : null;
